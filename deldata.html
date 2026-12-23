@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CashKadam:Credit Line - Delete Your Account</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --brand: #6941D9;
+            --ink: #211B38;
+            --muted: #706B82;
+            --mist: #F7F6FC;
+            --lavender: #ECE7FF;
+            --lavender-soft: #F0ECFF;
+            --line: #EFECF7;
+            --mint-bg: #F0FDF9;
+            --mint-line: #BDEFE1;
+            --mint-ink: #0B5648;
+            --mint-text: #3F6E65;
+            --mint-icon: #0E9F85;
+            --amber-bg: #FFF9E8;
+            --amber-line: #FFE3A1;
+            --amber-ink: #5A3E05;
+            --amber-text: #7A6325;
+            --amber-icon: #B26A00;
+        }
+
+        html {
+            background: var(--mist);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Roboto', 'Segoe UI', Oxygen, Ubuntu, sans-serif;
+            line-height: 1.5;
+            color: var(--ink);
+            background: var(--mist);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .page {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 2px 2px 0;
+        }
+
+        svg.icon {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+            display: block;
+            flex-shrink: 0;
+        }
+
+        /* ============ Hero ============ */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            border-radius: 22px;
+            padding: 16px 16px 18px;
+            color: #fff;
+            background: linear-gradient(160deg, #1E0766 0%, #4A1EC2 55%, #7C53F2 100%);
+        }
+
+        .glow {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .glow-a {
+            width: 200px;
+            height: 200px;
+            top: -70px;
+            right: -60px;
+            background: radial-gradient(circle, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 70%);
+        }
+
+        .glow-b {
+            width: 160px;
+            height: 160px;
+            bottom: -60px;
+            left: -50px;
+            background: radial-gradient(circle, rgba(140, 255, 227, .14), rgba(255, 255, 255, 0) 70%);
+        }
+
+        .dots {
+            position: absolute;
+            width: 64px;
+            height: 44px;
+            left: 14px;
+            top: 66px;
+            background-image: radial-gradient(rgba(255, 255, 255, .35) 1.4px, transparent 1.5px);
+            background-size: 12px 12px;
+            opacity: .55;
+            pointer-events: none;
+        }
+
+        .brand-row {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .18));
+        }
+
+        .brand-name {
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: .1px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .secure-pill {
+            margin-left: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 5px 8px;
+            border-radius: 999px;
+            font-size: 9.5px;
+            font-weight: 700;
+            background: rgba(140, 255, 227, .16);
+            border: 1px solid rgba(140, 255, 227, .42);
+            color: #fff;
+            white-space: nowrap;
+        }
+
+        .secure-pill .icon {
+            width: 12px;
+            height: 12px;
+            color: #8CFFE3;
+        }
+
+        .hero-kicker {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            margin-top: 16px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .14);
+            border: 1px solid rgba(255, 255, 255, .22);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .3px;
+            color: #E4DAFF;
+        }
+
+        .hero h1 {
+            position: relative;
+            margin-top: 9px;
+            font-size: 23px;
+            line-height: 1.18;
+            font-weight: 800;
+            letter-spacing: -.3px;
+        }
+
+        .hero-sub {
+            position: relative;
+            margin-top: 6px;
+            font-size: 11.5px;
+            line-height: 1.55;
+            color: #D7CBFF;
+        }
+
+        .path-card {
+            position: relative;
+            margin-top: 14px;
+            padding: 12px;
+            border-radius: 20px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, .24), rgba(255, 255, 255, .09));
+            border: 1px solid rgba(255, 255, 255, .32);
+            -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px);
+        }
+
+        .path-label {
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: .3px;
+            color: #E4DAFF;
+            text-align: center;
+        }
+
+        .path-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .path-chip {
+            padding: 7px 10px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, .14);
+            border: 1px solid rgba(255, 255, 255, .24);
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #fff;
+            white-space: nowrap;
+        }
+
+        .path-arrow {
+            color: #B9A6FF;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        /* ============ Sections & Cards ============ */
+        .section {
+            padding: 11px 2px 0;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 22px;
+            padding: 15px 14px;
+            box-shadow: 0 2px 10px rgba(33, 27, 56, .05);
+        }
+
+        .card-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 2px;
+        }
+
+        .card-head h2 {
+            flex: 1;
+            font-size: 16.5px;
+            font-weight: 800;
+            letter-spacing: -.2px;
+            color: var(--ink);
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 9px;
+            border-radius: 10px;
+            background: var(--lavender);
+            color: var(--brand);
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .card-sub {
+            font-size: 11.5px;
+            color: var(--muted);
+            margin-bottom: 12px;
+        }
+
+        /* Steps */
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 16px;
+            background: var(--mist);
+            border: 1px solid var(--line);
+        }
+
+        .step-icon {
+            position: relative;
+            width: 40px;
+            height: 40px;
+            border-radius: 13px;
+            background: var(--lavender-soft);
+            border: 1px solid #E3DBFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--brand);
+            flex-shrink: 0;
+        }
+
+        .step-icon .icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        .step-num {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            background: var(--brand);
+            border: 2px solid #fff;
+            color: #fff;
+            font-size: 8.5px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .step h3 {
+            font-size: 12.5px;
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--ink);
+        }
+
+        .step p {
+            margin-top: 2px;
+            font-size: 11px;
+            line-height: 1.5;
+            color: var(--muted);
+        }
+
+        .step code {
+            display: inline;
+            padding: 1px 5px;
+            border-radius: 5px;
+            background: var(--lavender);
+            color: var(--brand);
+            font-family: inherit;
+            font-size: 10.5px;
+            font-weight: 700;
+        }
+
+        /* Amber warning */
+        .card.amber {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 13px 14px;
+            background: var(--amber-bg);
+            border: 1px solid var(--amber-line);
+            box-shadow: none;
+        }
+
+        .amber-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #FFE9B0;
+            color: var(--amber-icon);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .amber-badge .icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        .card.amber h2 {
+            font-size: 13.5px;
+            font-weight: 800;
+            line-height: 1.3;
+            color: var(--amber-ink);
+        }
+
+        .card.amber p {
+            margin-top: 2px;
+            font-size: 10.5px;
+            line-height: 1.5;
+            color: var(--amber-text);
+        }
+
+        /* Mint info card */
+        .card.mint {
+            background: var(--mint-bg);
+            border: 1px solid var(--mint-line);
+            box-shadow: none;
+        }
+
+        .mint-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .mint-badge {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #D6FFF5;
+            color: var(--mint-icon);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .mint-badge .icon {
+            width: 21px;
+            height: 21px;
+        }
+
+        .mint-head h2 {
+            font-size: 15.5px;
+            font-weight: 800;
+            color: var(--mint-ink);
+        }
+
+        .mint-head p {
+            margin-top: 1px;
+            font-size: 11px;
+            color: var(--mint-text);
+        }
+
+        .sec-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .sec-item {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px;
+            border-radius: 14px;
+            background: #fff;
+            border: 1px solid rgba(189, 239, 225, .7);
+        }
+
+        .sec-ic {
+            width: 28px;
+            height: 28px;
+            border-radius: 9px;
+            background: #E3FFF7;
+            color: var(--mint-icon);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .sec-ic .icon {
+            width: 15px;
+            height: 15px;
+        }
+
+        .sec-item span {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--mint-ink);
+            line-height: 1.4;
+        }
+
+        .mint-note {
+            margin-top: 9px;
+            font-size: 10px;
+            line-height: 1.5;
+            color: var(--mint-text);
+            text-align: center;
+        }
+
+        /* Help card */
+        .help {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 14px;
+            border-radius: 22px;
+            background: #fff;
+            border: 1px solid var(--line);
+            box-shadow: 0 2px 10px rgba(33, 27, 56, .05);
+        }
+
+        .help-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--lavender);
+            color: var(--brand);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .help-badge .icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        .help h2 {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--ink);
+            line-height: 1.3;
+        }
+
+        .help p {
+            margin-top: 2px;
+            font-size: 10.5px;
+            line-height: 1.5;
+            color: var(--muted);
+        }
+
+        .help strong {
+            color: var(--brand);
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            padding: 16px 6px 20px;
+            text-align: center;
+            font-size: 10.5px;
+            line-height: 1.7;
+            color: #9A94AE;
+        }
+
+        footer a {
+            color: var(--brand);
+            font-weight: 700;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+<!-- Icon symbols -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1.2 15.2L7 12.4l1.4-1.4 2.4 2.4 4.8-4.8L17 10l-6.2 6.2z"/>
+    </symbol>
+    <symbol id="i-person" viewBox="0 0 24 24">
+        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+    </symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24">
+        <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+        <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+    </symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24">
+        <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+    </symbol>
+    <symbol id="i-support" viewBox="0 0 24 24">
+        <path d="M12 1a9 9 0 0 0-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7a9 9 0 0 0-9-9z"/>
+    </symbol>
+</svg>
+
+<div class="page">
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="glow glow-a"></div>
+        <div class="glow glow-b"></div>
+        <div class="dots"></div>
+
+        <div class="brand-row">
+            <svg class="brand-logo" viewBox="0 0 1254 1254" aria-hidden="true">
+                <defs>
+                    <linearGradient id="goldRing" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#FFE680"/>
+                        <stop offset="1" stop-color="#FFB01F"/>
+                    </linearGradient>
+                </defs>
+                <circle cx="627" cy="627" r="627" fill="url(#goldRing)"/>
+                <circle cx="627" cy="627" r="600" fill="#400485"/>
+                <g transform="translate(627 627) scale(.9) translate(-627 -627)">
+                    <path fill="#FCF7E8" d="M241 337 C241 299 271 269 307 269 L391 269 C414 269 432 286 432 309 L427 604 C427 632 391 664 352 687 C394 706 428 744 428 779 L428 1001 C428 1033 403 1056 375 1056 L307 1056 C270 1056 242 1026 242 988 Z"/>
+                    <path fill="#76F5BE" d="M356 684 C539 570 578 195 928 195 L1029 195 C1029 261 995 301 950 301 L877 301 C626 301 564 564 356 684 Z"/>
+                    <path fill="#00EBEA" d="M357 684 C544 592 632 326 831 326 L965 326 C965 385 931 423 887 423 L822 423 C633 423 568 622 357 684 Z"/>
+                    <path fill="#BE8AFA" d="M362 684 C565 638 633 448 798 448 L900 448 C900 506 867 543 817 543 L783 543 C618 543 531 682 362 684 Z"/>
+                    <path fill="#FCF7E8" d="M340 684 L454 684 C694 684 732 940 969 940 L1009 938 L1009 972 C1009 1007 982 1027 950 1027 L881 1027 C621 1027 546 724 342 691 Z"/>
+                    <path fill="#BE8AFA" d="M352 692 C550 736 622 1043 889 1043 L971 1042 C965 1070 943 1091 911 1091 L825 1091 C571 1091 527 771 352 692 Z"/>
+                </g>
+            </svg>
+            <div class="brand-name">CashKadam:Credit Line</div>
+            <div class="secure-pill">
+                <svg class="icon"><use href="#i-shield"></use></svg>
+                100% Secure
+            </div>
+        </div>
+
+        <div class="hero-kicker">Account Support</div>
+        <h1>Delete Your Account</h1>
+        <p class="hero-sub">A quick step-by-step guide to permanently delete your account and data inside the app.</p>
+
+        <div class="path-card">
+            <div class="path-label">Quick path</div>
+            <div class="path-row">
+                <span class="path-chip">Me</span>
+                <span class="path-arrow">›</span>
+                <span class="path-chip">Settings</span>
+                <span class="path-arrow">›</span>
+                <span class="path-chip">Clear Data</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="section">
+        <div class="card">
+            <div class="card-head">
+                <h2>How to delete your account</h2>
+                <span class="pill">5 easy steps</span>
+            </div>
+            <p class="card-sub">Follow these steps after logging in to the app</p>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-icon">
+                        <svg class="icon"><use href="#i-person"></use></svg>
+                        <span class="step-num">1</span>
+                    </div>
+                    <div>
+                        <h3>Log in to the app</h3>
+                        <p>Open CashKadam and sign in with your registered phone number.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <svg class="icon"><use href="#i-person"></use></svg>
+                        <span class="step-num">2</span>
+                    </div>
+                    <div>
+                        <h3>Tap <code>Me</code></h3>
+                        <p>On the bottom navigation bar, tap <code>Me</code> in the bottom-right corner.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <svg class="icon"><use href="#i-settings"></use></svg>
+                        <span class="step-num">3</span>
+                    </div>
+                    <div>
+                        <h3>Open <code>Settings</code></h3>
+                        <p>From the list, tap <code>Settings</code>.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <svg class="icon"><use href="#i-trash"></use></svg>
+                        <span class="step-num">4</span>
+                    </div>
+                    <div>
+                        <h3>Tap <code>Clear Data</code></h3>
+                        <p>Tap <code>Clear Data</code> and confirm when the confirmation dialog appears.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <svg class="icon"><use href="#i-check"></use></svg>
+                        <span class="step-num">5</span>
+                    </div>
+                    <div>
+                        <h3>Deletion complete</h3>
+                        <p>Once confirmed, your account and data are deleted and the app returns to the login page.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Important warning -->
+    <section class="section">
+        <div class="card amber">
+            <div class="amber-badge">
+                <svg class="icon"><use href="#i-warning"></use></svg>
+            </div>
+            <div>
+                <h2>Active loans may block deletion</h2>
+                <p>If you have an active or outstanding loan order, account deletion may not succeed and you may see a &ldquo;Sorry, request failed&rdquo; message. Please repay or settle your active loan first, then try again.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- What will be deleted -->
+    <section class="section">
+        <div class="card mint">
+            <div class="mint-head">
+                <div class="mint-badge">
+                    <svg class="icon"><use href="#i-shield"></use></svg>
+                </div>
+                <div>
+                    <h2>What will be deleted</h2>
+                    <p>Deleting your account is permanent</p>
+                </div>
+            </div>
+
+            <div class="sec-list">
+                <div class="sec-item">
+                    <div class="sec-ic">
+                        <svg class="icon"><use href="#i-person"></use></svg>
+                    </div>
+                    <span>Your account profile and registered phone number</span>
+                </div>
+                <div class="sec-item">
+                    <div class="sec-ic">
+                        <svg class="icon"><use href="#i-shield"></use></svg>
+                    </div>
+                    <span>Your KYC and identity verification information</span>
+                </div>
+                <div class="sec-item">
+                    <div class="sec-ic">
+                        <svg class="icon"><use href="#i-trash"></use></svg>
+                    </div>
+                    <span>Your borrow records and local app data</span>
+                </div>
+            </div>
+
+            <p class="mint-note">This action cannot be undone.</p>
+        </div>
+    </section>
+
+    <!-- Help -->
+    <section class="section">
+        <div class="help">
+            <div class="help-badge">
+                <svg class="icon"><use href="#i-support"></use></svg>
+            </div>
+            <div>
+                <h2>Need help?</h2>
+                <p>If you can't delete your account, contact us inside the app via <strong>Me &rarr; Contact Us</strong>. Customer support is available only inside the app — please never deal with anyone outside the app.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 CashKadam:Credit Line. All rights reserved.</p>
+        <p style="margin-top: 4px;">
+            <a href="../app/src/main/assets/privacy.html">Privacy Policy</a>
+        </p>
+    </footer>
+</div>
+</body>
+</html>
